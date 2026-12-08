@@ -2,10 +2,6 @@
   "appId": "com.workbuddy.godseyeview",
   "appName": "上帝之眼",
   "webDir": "www",
-  "server": {
-    "url": "https://gods-eye-view-24476.app.workbuddy.host/?sharecode=FEAKLFYKAR",
-    "iosScheme": "https"
-  },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 1200,

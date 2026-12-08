@@ -1,19 +1,23 @@
 import UIKit
 import Capacitor
 
-class AppDelegate: NSObject, UIApplicationDelegate {
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        return true
-    }
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
 
     func application(
         _ application: UIApplication,
-        configurationForConnecting connectingSceneSession: UISceneSession,
-        options: UIScene.ConnectionOptions
-    ) -> UISceneConfiguration {
-        let configuration = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
-        configuration.delegateClass = SceneDelegate.self
-        return configuration
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+    ) -> Bool {
+        // UIKit lifecycle: the Capacitor bridge must be the window's root view
+        // controller. A custom (empty) UISceneDelegate prevents SwiftUI from
+        // installing the WindowGroup, which shows a blank screen on launch.
+        let bridge = CAPBridgeViewController()
+        let win = UIWindow(frame: UIScreen.main.bounds)
+        win.rootViewController = bridge
+        win.makeKeyAndVisible()
+        window = win
+        return true
     }
 
     func application(
